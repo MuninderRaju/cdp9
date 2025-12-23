@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET CDP Quiz - Part 9</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff9c4; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #fbc02d, #f9a825); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #fff9c4; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #fdd835; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #fbc02d; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item { margin-bottom: 10px; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .option-item label:hover { background: #fffde7; border-color: #fbc02d; }
+        #submit-btn { width: 100%; padding: 15px; background: #fbc02d; color: #333; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #fbc02d; color: #333; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 20px; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET CDP Quiz - Part 9</h1>
+        <p>ప్రేరణ, సాంఘిక మరియు ఉద్వేగ వికాసం</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #333; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #f9a825;">మీ ఫలితాలు ఇక్కడ ఉన్నాయి!</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Quiz</button>
+    </div>
+
+    <div class="footer">
+        <p><strong>Prepared by: A Muninder Raju</strong></p>
+        <p>GHM CHINCHOLI B, District Nirmal</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "మాస్లో అవసరాల అనుక్రమణికలో మొదటి మెట్టు ఏది? | What is the first step in Maslow's hierarchy of needs?",
+            options: ["రక్షణ అవసరాలు", "శారీరక అవసరాలు (Physiological Needs)", "ఆత్మ సాఫల్యం", "గుర్తింపు అవసరాలు"],
+            correct: 1
+        },
+        {
+            q: "పిల్లలు ఇతరులను చూసి నేర్చుకోవడాన్ని ఏ సిద్ధాంతం వివరిస్తుంది? | Which theory explains children learning by observing others?",
+            options: ["యత్నదోష సిద్ధాంతం", "కార్యసాధక నిబంధనం", "సాంఘిక అభ్యసన సిద్ధాంతం (Social Learning Theory)", "అంతర్దృష్టి సిద్ధాంతం"],
+            correct: 2
+        },
+        {
+            q: "ఒక వ్యక్తి తనలోని భావోద్వేగాలను నియంత్రించుకోవడాన్ని ఏమంటారు? | Managing one's own emotions is called?",
+            options: ["ఉద్వేగ స్థిరత్వం (Emotional Stability)", "ఉద్వేగ అస్థిరత్వం", "భయం", "కోపం"],
+            correct: 0
+        },
+        {
+            q: "మాస్లో ప్రకారం, ఒక వ్యక్తి తన గరిష్ట సామర్థ్యాన్ని చేరుకోవడాన్ని ఏమంటారు? | According to Maslow, reaching one's full potential is?",
+            options: ["శారీరక అవసరం", "ఆత్మ సాఫల్యం (Self-Actualization)", "ప్రేమ అవసరం", "రక్షణ అవసరం"],
+            correct: 1
+        },
+        {
+            q: "సాంఘిక అభ్యసన సిద్ధాంతాన్ని ప్రతిపాదించిన వారు? | Who proposed the Social Learning Theory?",
+            options: ["పియాజే", "వైగోట్స్కీ", "ఆల్బర్ట్ బంధురా | Albert Bandura", "స్కిన్నర్"],
+            correct: 2
+        },
+        {
+            q: "ఒక విద్యార్థి కేవలం జ్ఞానం కోసం చదవడం ఏ ప్రేరణకు ఉదాహరణ? | A student studying just for knowledge is an example of which motivation?",
+            options: ["అంతర్గత ప్రేరణ (Intrinsic Motivation)", "బాహ్య ప్రేరణ", "సాధనా ప్రేరణ", "ఏదీ కాదు"],
+            correct: 0
+        },
+        {
+            q: "పిల్లలలో 'సహానుభూతి' (Empathy) అంటే ఏమిటి? | What is Empathy in children?",
+            options: ["ఇతరుల బాధను చూసి నవ్వడం", "ఇతరుల భావాలను అర్థం చేసుకుని స్పందించడం", "కోపం చూపడం", "ఏదీ కాదు"],
+            correct: 1
+        },
+        {
+            q: "ప్రేరణ ప్రక్రియలో 'అవసరం' (Need) దేనికి దారి తీస్తుంది? | In the motivation process, what does a 'Need' lead to?",
+            options: ["ప్రేరకం (Drive)", "సంతోషం", "విశ్రాంతి", "నిద్ర"],
+            correct: 0
+        },
+        {
+            q: "ఒక వ్యక్తి సమాజంలో గుర్తింపు పొందాలనుకోవడం మాస్లో ప్రకారం ఏ అవసరం? | Wanting social status is which need according to Maslow?",
+            options: ["శారీరక అవసరం", "గుర్తింపు అవసరం (Esteem Needs)", "రక్షణ అవసరం", "ఏదీ కాదు"],
+            correct: 1
+        },
+        {
+            q: "సాంఘిక వికాసానికి పునాది ఎక్కడ పడుతుంది? | Where is the foundation for social development laid?",
+            options: ["పాఠశాల", "కుటుంబం (Family)", "సినిమా హాల్", "గ్రంథాలయం"],
+            correct: 1
+        },
+        {
+            q: "బోబో డాల్ (Bobo Doll) ప్రయోగాన్ని నిర్వహించిన వారు? | Who conducted the Bobo Doll experiment?",
+            options: ["వాట్సన్", "పావ్ లోవ్", "ఆల్బర్ట్ బంధురా", "కోహ్లర్"],
+            correct: 2
+        },
+        {
+            q: "పిల్లల్లో 'పరోపకార బుద్ధి' ఏ వికాసాన్ని సూచిస్తుంది? | Altruism in children indicates which development?",
+            options: ["శారీరక", "సాంఘిక వికాసం", "అభిజ్ఞా", "భాషా"],
+            correct: 1
+        },
+        {
+            q: "ఒక పనిని పూర్తి చేసినందుకు బహుమతి ఇవ్వడం ఏ ప్రేరణ? | Giving a gift for completing a task is which motivation?",
+            options: ["అంతర్గత ప్రేరణ", "బాహ్య ప్రేరణ (Extrinsic Motivation)", "ప్రేరణ లేకపోవడం", "ఏదీ కాదు"],
+            correct: 1
+        },
+        {
+            q: "ఉద్వేగ వికాసం (Emotional Development) పై పరిశోధనలు చేసిన వారు? | Who researched Emotional Development?",
+            options: ["బ్రిడ్జెస్ | Bridges", "పియాజే", "వైగోట్స్కీ", "స్కిన్నర్"],
+            correct: 0
+        },
+        {
+            q: "పిల్లలు ఆడుకునే ఆటల ద్వారా ఏ వికాసం జరుగుతుంది? | Which development occurs through children's play?",
+            options: ["శారీరక", "సాంఘిక", "ఉద్వేగ", "పైవన్నీ (All of the above)"],
+            correct: 3
+        },
+        {
+            q: "మాస్లో అవసరాల పిరమిడ్ లో అత్యున్నత స్థాయి అవసరం? | Highest level of need in Maslow's pyramid?",
+            options: ["రక్షణ", "ఆత్మ సాఫల్యం", "ప్రేమ", "గుర్తింపు"],
+            correct: 1
+        },
+        {
+            q: "ప్రేరణకు ప్రధాన కారకం ఏది? | What is the main factor for motivation?",
+            options: ["అవసరం (Need)", "ఆహారం", "డబ్బు", "నిద్ర"],
+            correct: 0
+        },
+        {
+            q: "బంధురా ప్రకారం, అభ్యసనం ఏ ప్రక్రియ ద్వారా జరుగుతుంది? | According to Bandura, learning happens through which process?",
+            options: ["యత్నదోషం", "అనుకరణ (Imitation/Modeling)", "నిబంధనం", "జ్ఞాపకశక్తి"],
+            correct: 1
+        },
+        {
+            q: "పిల్లల్లో 'భయం' అనేది ఏ రకమైన ఉద్వేగం? | Fear in children is which type of emotion?",
+            options: ["ధనాత్మక", "ఋణాత్మక (Negative)", "తటస్థ", "ఏదీ కాదు"],
+            correct: 1
+        },
+        {
+            q: "సాంఘికీకరణ ప్రక్రియ (Socialization) ఎప్పుడు ముగుస్తుంది? | When does the socialization process end?",
+            options: ["బాల్యదశలో", "కౌమారదశలో", "మరణం వరకు కొనసాగుతుంది (Life-long process)", "వయోజన దశలో"],
+            correct: 2
+        },
+        {
+            q: "ఒక వ్యక్తి తన లక్ష్యాన్ని సాధించడానికి నిరంతరం శ్రమించడం? | Persistently working to achieve a goal is?",
+            options: ["ప్రేరణ (Motivation)", "బద్ధకం", "అలసట", "జ్ఞానం"],
+            correct: 0
+        },
+        {
+            q: "పిల్లల్లో ఉద్వేగాలు ఎలా ఉంటాయి? | How are emotions in children?",
+            options: ["స్థిరంగా", "అస్థిరంగా మరియు స్వల్పకాలికంగా (Unstable and short-lived)", "చాలా నెమ్మదిగా", "ఏవీ ఉండవు"],
+            correct: 1
+        },
+        {
+            q: "మాస్లో ప్రకారం, ఆహారం, నీరు ఏ వర్గం అవసరాలు? | According to Maslow, food and water are which category of needs?",
+            options: ["రక్షణ", "శారీరక (Physiological)", "సాంఘిక", "ఆత్మ గౌరవం"],
+            correct: 1
+        },
+        {
+            q: "బంధురా అభ్యసన సిద్ధాంతంలో 'అవధానం' తర్వాత వచ్చే మెట్టు? | Next step after Attention in Bandura's theory?",
+            options: ["ప్రేరణ", "ధారణ (Retention)", "పునరుత్పాదన", "శిక్ష"],
+            correct: 1
+        },
+        {
+            q: "పిల్లల్లో 'సిగ్గు' ఏ వికాసానికి సంబంధించింది? | Shame in children is related to which development?",
+            options: ["శారీరక", "ఉద్వేగ వికాసం (Emotional Development)", "భాషా", "అభిజ్ఞా"],
+            correct: 1
+        },
+        {
+            q: "సాధనా ప్రేరణ (Achievement Motivation) సిద్ధాంతాన్ని ప్రతిపాదించిన వారు? | Who proposed the Achievement Motivation theory?",
+            options: ["మాస్లో", "మెక్ క్లిలాండ్ | McClelland", "ఫ్రాయిడ్", "వాట్సన్"],
+            correct: 1
+        },
+        {
+            q: "పిల్లలు సమూహాలలో ఆడుకోవడం వల్ల ఏది మెరుగుపడుతుంది? | What improves when children play in groups?",
+            options: ["కేవలం బలం", "సాంఘిక నైపుణ్యాలు (Social Skills)", "అకడమిక్ మార్కులు", "ఏదీ కాదు"],
+            correct: 1
+        },
+        {
+            q: "ఉద్వేగాలపై అదుపు లేకపోవడం దేనికి దారి తీస్తుంది? | Lack of control over emotions leads to?",
+            options: ["మంచి వికాసం", "దుష్ప్రవర్తన (Maladjustment)", "సంతోషం", "ఏదీ కాదు"],
+            correct: 1
+        },
+        {
+            q: "మక్ డూగల్ (McDougall) ప్రకారం, సహజాతాలు (Instincts) దేనికి దారి తీస్తాయి? | According to McDougall, instincts lead to?",
+            options: ["కేవలం నిద్ర", "ఉద్వేగాలు (Emotions)", "చదువు", "జ్ఞాపకశక్తి"],
+            correct: 1
+        },
+        {
+            q: "ఒక వ్యక్తి తన స్నేహితులతో కలిసి ఉండాలనుకోవడం మాస్లో ప్రకారం ఏ అవసరం? | Wanting to be with friends is which need per Maslow?",
+            options: ["శారీరక", "ప్రేమ మరియు అనుబంధం (Love and Belongingness Needs)", "రక్షణ", "ఆత్మ సాఫల్యం"],
+            correct: 1
+        }
+    ];
+
+    let timer;
+    let timeLeft = 1800;
+
+    function startTimer() {
+        timer = setInterval(() => {
+            timeLeft--;
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('timer').innerText = `Time Left: ${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            if (timeLeft <= 0) { clearInterval(timer); submitQuiz(); }
+        }, 1000);
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${index + 1}. ${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        clearInterval(timer);
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Q${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'None' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+
+    window.onload = () => { renderQuestions(); startTimer(); };
+</script>
+</body>
+</html>
